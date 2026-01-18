@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Planner Generali Lecce Mazzini</title>
+    
+    <!-- PWA & iOS Optimization -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Generali Planner">
+    <meta name="theme-color" content="#C8102E">
+    <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Generali_logo.svg/180px-Generali_logo.svg.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- React & ReactDOM (Versione UMD stabile) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel per compilazione in-browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              generali: {
+                red: '#C8102E',
+                dark: '#8a0b20',
+                gray: '#5a5a5a'
+              }
+            }
+          }
+        }
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then(reg => {
+            console.log('SW pronto');
+          }).catch(err => {
+            console.log('SW errore:', err);
+          });
+        });
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+      body { 
+        font-family: 'Inter', sans-serif; 
+        background-color: #f8fafc; 
+        -webkit-tap-highlight-color: transparent;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+      input, select, textarea { font-size: 16px !important; }
+      .scroll-container { -webkit-overflow-scrolling: touch; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- Script caricati come testo Babel -->
+    <script type="text/babel" data-presets="react,typescript" src="types.ts"></script>
+    <script type="text/babel" data-presets="react,typescript" src="utils/wordExport.ts"></script>
+    <script type="text/babel" data-presets="react,typescript" src="App.tsx"></script>
+    <script type="text/babel" data-presets="react,typescript" src="index.tsx"></script>
+</body>
+</html>
